@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Traffic Simulation System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Advanced Traffic Simulation System</h1>
+            <p>Realistic traffic light control with sensor input and timing mechanism</p>
+        </header>
+
+        <div class="simulation-area">
+            <!-- Traffic Intersection -->
+            <div class="intersection">
+                <!-- North-South Road -->
+                <div class="road vertical">
+                    <div class="lane north">
+                        <div class="vehicles-container" id="northVehicles"></div>
+                    </div>
+                    <div class="lane south">
+                        <div class="vehicles-container" id="southVehicles"></div>
+                    </div>
+                </div>
+
+                <!-- East-West Road -->
+                <div class="road horizontal">
+                    <div class="lane east">
+                        <div class="vehicles-container" id="eastVehicles"></div>
+                    </div>
+                    <div class="lane west">
+                        <div class="vehicles-container" id="westVehicles"></div>
+                    </div>
+                </div>
+
+                <!-- Traffic Lights -->
+                <div class="traffic-light north-south" id="nsTrafficLight">
+                    <div class="light red" id="nsRed"></div>
+                    <div class="light yellow" id="nsYellow"></div>
+                    <div class="light green" id="nsGreen"></div>
+                    <div class="direction-label">N-S</div>
+                </div>
+
+                <div class="traffic-light east-west" id="ewTrafficLight">
+                    <div class="light red" id="ewRed"></div>
+                    <div class="light yellow" id="ewYellow"></div>
+                    <div class="light green" id="ewGreen"></div>
+                    <div class="direction-label">E-W</div>
+                </div>
+
+                <!-- Sensors -->
+                <div class="sensor north-sensor" id="northSensor">
+                    <div class="sensor-indicator"></div>
+                    <span>N Sensor</span>
+                </div>
+                <div class="sensor south-sensor" id="southSensor">
+                    <div class="sensor-indicator"></div>
+                    <span>S Sensor</span>
+                </div>
+                <div class="sensor east-sensor" id="eastSensor">
+                    <div class="sensor-indicator"></div>
+                    <span>E Sensor</span>
+                </div>
+                <div class="sensor west-sensor" id="westSensor">
+                    <div class="sensor-indicator"></div>
+                    <span>W Sensor</span>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <h3>Control Panel</h3>
+                <div class="controls">
+                    <button id="startBtn" class="btn primary">Start Simulation</button>
+                    <button id="stopBtn" class="btn secondary">Stop Simulation</button>
+                    <button id="resetBtn" class="btn">Reset</button>
+                </div>
+
+                <div class="settings">
+                    <h4>Timing Settings</h4>
+                    <div class="setting-group">
+                        <label for="greenTime">Green Light Duration (s):</label>
+                        <input type="range" id="greenTime" min="5" max="30" value="15">
+                        <span id="greenTimeValue">15</span>
+                    </div>
+                    <div class="setting-group">
+                        <label for="yellowTime">Yellow Light Duration (s):</label>
+                        <input type="range" id="yellowTime" min="2" max="8" value="3">
+                        <span id="yellowTimeValue">3</span>
+                    </div>
+                    <div class="setting-group">
+                        <label for="vehicleFreq">Vehicle Spawn Rate:</label>
+                        <input type="range" id="vehicleFreq" min="1" max="10" value="5">
+                        <span id="vehicleFreqValue">5</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Panel -->
+            <div class="status-panel">
+                <h3>System Status</h3>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <span class="label">Current Phase:</span>
+                        <span id="currentPhase">Stopped</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Timer:</span>
+                        <span id="timer">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">N-S Traffic:</span>
+                        <span id="nsTraffic">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">E-W Traffic:</span>
+                        <span id="ewTraffic">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Total Vehicles:</span>
+                        <span id="totalVehicles">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Avg Wait Time:</span>
+                        <span id="avgWaitTime">0s</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="statistics">
+            <h3>Traffic Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Vehicles Passed</h4>
+                    <div class="stat-value" id="vehiclesPassed">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Average Speed</h4>
+                    <div class="stat-value" id="avgSpeed">0 km/h</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Queue Length</h4>
+                    <div class="stat-value" id="queueLength">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Efficiency</h4>
+                    <div class="stat-value" id="efficiency">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Advanced Traffic Simulation System - Real-time Traffic Management</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
